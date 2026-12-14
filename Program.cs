@@ -48,7 +48,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidAudience = builder.Configuration["Jwt:Audience"],
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(
-                    builder.Configuration["Jwt:Key"]
+                    (string.IsNullOrEmpty(builder.Configuration["Jwt:Key"]) ? null : builder.Configuration["Jwt:Key"])
                     ?? throw new InvalidOperationException("JWT Key is missing in configuration.")
                 )
             ),
